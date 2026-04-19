@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Berry Sisters — Fresas con crema, fresas con chocolate y mini panqueques. Feria de Chaclacayo, Lima.">
+    <title>Berry Sisters — No es hambre, es antojo 🍓</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+    <!-- ── Announcement Bar ── -->
+    <div class="announcement-bar">
+        <span>🍓 Encuéntranos en la <strong>Feria de Chaclacayo</strong> · Sábados y domingos &nbsp;|&nbsp; Pedidos por
+            Instagram: <strong>@berrysisters.pe</strong></span>
+    </div>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top" id="mainNav">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
+                <div class="logo-circle">
+                    <img th:src="@{/img/fresa.png}" alt="" onerror="this.outerHTML='🍓'"
+                        style="width:22px;height:22px;">
+                </div>
+                <div class="brand-name-wrap">
+                    <span class="brand-name">Berry <span class="brand-name--accent">Sisters</span></span>
+                    <span class="brand-sub">berrysisters.pe</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navMenu">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto gap-1">
+                    <li class="nav-item"><a class="nav-link-bs active" th:href="@{/}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link-bs" href="#menu">Nuestro Menú</a></li>
+                    <li class="nav-item"><a class="nav-link-bs" href="#donde">¿Dónde estamos?</a></li>
+                    <li class="nav-item"><a class="nav-link-bs" th:href="@{/nosotros}">Nosotros</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                    <button id="darkToggle" title="Cambiar tema" aria-label="Modo oscuro">
+                        <i class="bi bi-moon-fill"></i>
+                    </button>
+                    <a href="https://instagram.com/berrysisters.pe" target="_blank" class="nav-icon"
+                        title="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#pedido" class="btn-pedido">Hacer Pedido <i class="bi bi-bag ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <div class="container-fluid p-0">
+            <div class="row g-0 hero__row">
+
+                <!-- Texto izquierdo -->
+                <div class="col-lg-5 hero__left d-flex align-items-center">
+                    <div class="hero__content">
+                        <span class="hero__eyebrow">🍓 Feria de Chaclacayo · Lima, Perú</span>
+                        <h1 class="hero__title">No es hambre<span class="hero__dot">.</span><br><em>es antojo.</em></h1>
+                        <p class="hero__desc">Fresas frescas con crema, bañadas en chocolate y mini panqueques
+                            esponjosos. Preparados al momento, con amor.</p>
+                        <div class="hero__actions">
+                            <a href="#menu" class="btn-main">Ver el Menú</a>
+                            <a href="https://instagram.com/berrysisters.pe" target="_blank" class="btn-ghost">
+                                <i class="bi bi-instagram me-2"></i>@berrysisters.pe
+                            </a>
+                        </div>
+                        <!-- Trust badges -->
+                        <div class="hero__badges">
+                            <span class="trust-badge"><i class="bi bi-award-fill"></i> 100% Fresco</span>
+                            <span class="trust-badge"><i class="bi bi-heart-fill"></i> Hecho en casa</span>
+                            <span class="trust-badge"><i class="bi bi-geo-alt-fill"></i> Chaclacayo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagen derecha -->
+                <div class="col-lg-7 hero__right">
+                    <img th:src="@{/img/hero_berry_sisters.png}" src="/img/hero_berry_sisters.png"
+                        alt="Fresas con crema Berry Sisters" class="hero__img">
+                    <!-- Floating card -->
+                    <div class="float-card d-none d-lg-flex">
+                        <span class="float-card__icon">⭐</span>
+                        <div>
+                            <p class="float-card__title">+5,000 vistas</p>
+                            <p class="float-card__sub">en nuestros reels</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Strip Categorías (estilo eBay) ── -->
+    <div class="category-strip">
+        <div class="container">
+            <div class="category-strip__inner">
+                <a href="#fresas-crema" class="category-chip active">
+                    <span class="chip-icon">🍓</span> Fresas con Crema
+                </a>
+                <a href="#fresas-choco" class="category-chip">
+                    <span class="chip-icon">🍫</span> Fresas con Chocolate
+                </a>
+                <a href="#panqueques" class="category-chip">
+                    <span class="chip-icon">🥞</span> Mini Panqueques
+                </a>
+                <a href="#combos" class="category-chip">
+                    <span class="chip-icon">🎁</span> Combos
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MENÚ / PRODUCTOS ── -->
+    <section class="menu-section" id="menu">
+        <div class="container py-5">
+            <div class="section-head text-center mb-5">
+                <span class="section-eyebrow">Lo que más piden</span>
+                <h2 class="section-title mt-2">Nuestro <em>Menú</em></h2>
+                <div class="title-bar mx-auto mt-3"></div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+
+                <!-- Producto 1 -->
+                <div class="col-sm-6 col-lg-4" id="fresas-crema">
+                    <div class="product-card">
+                        <div class="product-card__img-wrap">
+                            <img th:src="@{/img/product_fresas_crema.png}" src="/img/product_fresas_crema.png"
+                                alt="Fresas con Crema">
+                            <span class="product-card__badge">⭐ El Favorito</span>
+                            <div class="product-card__overlay">
+                                <a href="#pedido" class="btn-overlay">Pedir Ahora</a>
+                            </div>
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__cat">Fresas con Crema</span>
+                            <h5 class="product-card__name">Fresas con Crema Chantilly</h5>
+                            <p class="product-card__desc">Fresas frescas del día cubiertas con nuestra crema chantilly
+                                artesanal. Suave, frío y delicioso.</p>
+                            <div class="product-card__footer">
+                                <a href="#pedido" class="add-btn" title="Agregar"><i class="bi bi-plus-lg"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="col-sm-6 col-lg-4" id="fresas-choco">
+                    <div class="product-card product-card--featured">
+                        <div class="product-card__img-wrap">
+                            <img th:src="@{/img/product_fresas_chocolate.png}" src="/img/product_fresas_chocolate.png"
+                                alt="Fresas con Chocolate">
+                            <span class="product-card__badge product-card__badge--choco">🍫 Más Vendido</span>
+                            <div class="product-card__overlay">
+                                <a href="#pedido" class="btn-overlay">Pedir Ahora</a>
+                            </div>
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__cat">Fresas con Chocolate</span>
+                            <h5 class="product-card__name">Fresas Bañadas en Chocolate</h5>
+                            <p class="product-card__desc">Fresas frescas cubiertas en chocolate bitter y/o blanco.
+                                Crujientes por fuera, jugosas por dentro.</p>
+                            <div class="product-card__footer">
+                                <a href="#pedido" class="add-btn" title="Agregar"><i class="bi bi-plus-lg"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="col-sm-6 col-lg-4" id="panqueques">
+                    <div class="product-card">
+                        <div class="product-card__img-wrap">
+                            <img th:src="@{/img/product_panqueques.png}" src="/img/product_panqueques.png"
+                                alt="Mini Panqueques">
+                            <span class="product-card__badge product-card__badge--new">🥞 Nuevo</span>
+                            <div class="product-card__overlay">
+                                <a href="#pedido" class="btn-overlay">Pedir Ahora</a>
+                            </div>
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__cat">Mini Panqueques</span>
+                            <h5 class="product-card__name">Mini Panqueques con Fresa</h5>
+                            <p class="product-card__desc">Esponjosos mini panqueques acompañados de fresas frescas y
+                                crema. El antojo perfecto del finde.</p>
+                            <div class="product-card__footer">
+                                <a href="#pedido" class="add-btn" title="Agregar"><i class="bi bi-plus-lg"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Combos Banner -->
+            <div class="combo-banner mt-5" id="combos">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <span class="combo-banner__eyebrow">🎁 Oferta Especial</span>
+                        <h3 class="combo-banner__title">Combo Familiar: Fresas + Panqueques</h3>
+                        <p class="combo-banner__desc">Lleva los 3 productos y obtén un descuento especial. Ideal para
+                            compartir en familia en la feria.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                        <a href="#pedido" class="btn-main">Pedir Combo <i class="bi bi-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── DÓNDE ESTAMOS (estilo Apple Store Locations) ── -->
+    <section class="location-section" id="donde">
+        <div class="container py-5">
+            <div class="section-head text-center mb-5">
+                <span class="section-eyebrow">¿Dónde encontrarnos?</span>
+                <h2 class="section-title mt-2">Feria de <em>Chaclacayo</em></h2>
+                <div class="title-bar mx-auto mt-3"></div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="location-card">
+                        <div class="location-card__icon"><i class="bi bi-geo-alt-fill"></i></div>
+                        <h5 class="location-card__title">Ubicación</h5>
+                        <p class="location-card__text">Feria de Chaclacayo, Lima – Perú<br>Busca el stand de
+                            <strong>Berry Sisters</strong>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="location-card">
+                        <div class="location-card__icon"><i class="bi bi-calendar3"></i></div>
+                        <h5 class="location-card__title">Horario</h5>
+                        <p class="location-card__text">2:00 pm – 10:00 pm</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="location-card">
+                        <div class="location-card__icon"><i class="bi bi-instagram"></i></div>
+                        <h5 class="location-card__title">Pedidos & Info</h5>
+                        <p class="location-card__text">Escríbenos por Instagram:<br><a
+                                href="https://instagram.com/berrysisters.pe" target="_blank">@berrysisters.pe</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PEDIDO Banner ── -->
+    <section class="pedido-section" id="pedido">
+        <div class="container py-5 text-center">
+            <span class="pedido-section__eyebrow">¿Listo para el antojo?</span>
+            <h2 class="pedido-section__title mt-2">Haz tu pedido hoy</h2>
+            <p class="pedido-section__desc">Escríbenos por Instagram y coordina tu pedido. ¡Preparamos todo al momento!
+            </p>
+            <a href="https://instagram.com/berrysisters.pe" target="_blank" class="btn-main btn-main--lg mt-4">
+                <i class="bi bi-instagram me-2"></i> Contáctanos en Instagram
+            </a>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid py-5">
+                <!-- Brand -->
+                <div class="footer-brand-col">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="footer-logo-icon">🍓</span>
+                        <span class="footer-brand-name">Berry Sisters</span>
+                    </div>
+                    <p class="footer-tagline">«No es hambre... es antojo.»</p>
+                    <p class="footer-desc">Fresas con crema · Fresas con chocolate · Mini panqueques<br>Feria de
+                        Chaclacayo, Lima – Perú</p>
+                    <div class="footer-social mt-3">
+                        <a href="https://instagram.com/berrysisters.pe" target="_blank" class="social-link"
+                            title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="social-link" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="footer-links-col">
+                    <h6 class="footer-col-title">Navegación</h6>
+                    <ul>
+                        <li><a th:href="@{/}">Inicio</a></li>
+                        <li><a href="#menu">Nuestro Menú</a></li>
+                        <li><a href="#donde">¿Dónde estamos?</a></li>
+                        <li><a th:href="@{/nosotros}">Nosotros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h6 class="footer-col-title">Productos</h6>
+                    <ul>
+                        <li><a href="#fresas-crema">Fresas con Crema</a></li>
+                        <li><a href="#fresas-choco">Fresas con Chocolate</a></li>
+                        <li><a href="#panqueques">Mini Panqueques</a></li>
+                        <li><a href="#combos">Combos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h6 class="footer-col-title">Contacto</h6>
+                    <ul>
+                        <li><a href="https://instagram.com/berrysisters.pe" target="_blank"><i
+                                    class="bi bi-instagram me-1"></i>@berrysisters.pe</a></li>
+                        <li><a href="#"><i class="bi bi-geo-alt me-1"></i>Feria de Chaclacayo</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Berry Sisters. Todos los derechos reservados.</p>
+                <a th:href="@{/nosotros}">Sobre nosotras</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

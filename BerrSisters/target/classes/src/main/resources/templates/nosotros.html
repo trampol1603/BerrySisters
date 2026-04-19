@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce la historia de Berry Sisters, el emprendimiento de fresas con crema, chocolate y mini panqueques de la Feria de Chaclacayo.">
+    <title>Nosotras — Berry Sisters 🍓</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+    <style>
+        /* ── Nosotros-page extras ── */
+        .nos-hero {
+            background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 100%);
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        .nos-hero__eyebrow {
+            display: inline-block;
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #e91e63;
+            background: #fce4ec;
+            border-radius: 50px;
+            padding: 4px 14px;
+            margin-bottom: 16px;
+        }
+        .nos-hero__title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            color: #1a1a2e;
+            line-height: 1.2;
+        }
+        .nos-hero__title em { color: #e91e63; font-style: italic; }
+        .nos-hero__desc {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+
+        /* Historia */
+        .historia-section { padding: 80px 0; }
+        .historia-img {
+            border-radius: 20px;
+            object-fit: cover;
+            width: 100%;
+            height: 380px;
+            box-shadow: 0 20px 50px rgba(233,30,99,.15);
+        }
+        .historia-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #1a1a2e;
+        }
+        .historia-text h2 em { color: #e91e63; }
+        .historia-text p { color: #555; line-height: 1.8; font-size: 1rem; }
+        .historia-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fce4ec;
+            color: #c2185b;
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: .85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Valores */
+        .valores-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 100%);
+            padding: 80px 0;
+        }
+        .valores-section .section-eyebrow { color: #f48fb1; }
+        .valores-section .section-title { color: #fff; }
+        .valores-section .section-title em { color: #e91e63; }
+        .valor-card {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 16px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: transform .3s ease, background .3s ease;
+            height: 100%;
+        }
+        .valor-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255,255,255,.1);
+        }
+        .valor-card__icon {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .valor-card h5 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .valor-card p { color: #c9b8cc; font-size: .95rem; line-height: 1.7; margin: 0; }
+
+        /* Stats */
+        .stats-section { padding: 70px 0; background: #fff; }
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .stat-box__num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #e91e63;
+            line-height: 1;
+        }
+        .stat-box__label { color: #777; font-size: .95rem; margin-top: 6px; }
+
+        /* Team */
+        .team-section { padding: 80px 0; background: #fff5f7; }
+        .team-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(233,30,99,.08);
+            transition: transform .3s ease;
+            text-align: center;
+        }
+        .team-card:hover { transform: translateY(-6px); }
+        .team-card__avatar {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .team-card__body { padding: 24px 20px; }
+        .team-card__name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+        .team-card__role {
+            font-size: .85rem;
+            color: #e91e63;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+        .team-card__bio { color: #666; font-size: .9rem; margin-top: 10px; line-height: 1.6; }
+
+        /* CTA bottom */
+        .nos-cta {
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            padding: 70px 0;
+            text-align: center;
+            color: #fff;
+        }
+        .nos-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 14px;
+        }
+        .nos-cta p { font-size: 1.05rem; opacity: .9; margin-bottom: 32px; }
+        .btn-white {
+            background: #fff;
+            color: #e91e63;
+            font-weight: 700;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.2); color: #c2185b; }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Announcement Bar ── -->
+    <div class="announcement-bar">
+        <span>🍓 Encuéntranos en la <strong>Feria de Chaclacayo</strong> · Sábados y domingos &nbsp;|&nbsp; Pedidos por Instagram: <strong>@berrysisters.pe</strong></span>
+    </div>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
+                <div class="logo-circle">
+                    <img th:src="@{/img/fresa.png}" alt="" onerror="this.outerHTML='🍓'" style="width:22px;height:22px;">
+                </div>
+                <div class="brand-name-wrap">
+                    <span class="brand-name">Berry <span class="brand-name--accent">Sisters</span></span>
+                    <span class="brand-sub">berrysisters.pe</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto gap-1">
+                    <li class="nav-item"><a class="nav-link-bs" th:href="@{/}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link-bs" th:href="@{/#menu}">Nuestro Menú</a></li>
+                    <li class="nav-item"><a class="nav-link-bs" th:href="@{/#donde}">¿Dónde estamos?</a></li>
+                    <li class="nav-item"><a class="nav-link-bs active" th:href="@{/nosotros}">Nosotras</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                    <a href="https://instagram.com/berrysisters.pe" target="_blank" class="nav-icon" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a th:href="@{/#pedido}" class="btn-pedido">Hacer Pedido <i class="bi bi-bag ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── Hero Nosotras ── -->
+    <section class="nos-hero">
+        <div class="container">
+            <span class="nos-hero__eyebrow">🍓 Nuestro emprendimiento</span>
+            <h1 class="nos-hero__title">Dos hermanas,<br><em>un antojo hecho negocio.</em></h1>
+            <p class="nos-hero__desc">Somos Berry Sisters: un emprendimiento familiar que nació del amor por las fresas, la crema y los buenos momentos compartidos en feria.</p>
+        </div>
+    </section>
+
+
+
+    <!-- ── Valores ── -->
+    <section class="valores-section">
+        <div class="container">
+            <div class="section-head text-center mb-5">
+                <span class="section-eyebrow">Lo que nos define</span>
+                <h2 class="section-title mt-2">Nuestra <em>esencia</em></h2>
+                <div class="title-bar mx-auto mt-3" style="background:#e91e63;"></div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="valor-card">
+                        <span class="valor-card__icon">🍓</span>
+                        <h5>Frescura</h5>
+                        <p>Usamos fresas frescas del día. Nada congelado, nada artificial. Solo producto de calidad servido al momento.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="valor-card">
+                        <span class="valor-card__icon">🤍</span>
+                        <h5>Hecho con Amor</h5>
+                        <p>Cada vasito y cada panqueque es preparado con la misma dedicación que el primero. El cariño se nota en cada bocado.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="valor-card">
+                        <span class="valor-card__icon">🌿</span>
+                        <h5>Ingredientes Naturales</h5>
+                        <p>Sin conservantes ni artificiales. Crema chantilly artesanal, chocolate de calidad y fresas peruanas seleccionadas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ── CTA Final ── -->
+    <section class="nos-cta">
+        <div class="container">
+            <h2>¿Ya tienes el antojo? 🍓</h2>
+            <p>Visítanos todos los días en la Feria de Chaclacayo<br>o escríbenos por Instagram para coordinar tu pedido.</p>
+            <a href="https://instagram.com/berrysisters.pe" target="_blank" class="btn-white">
+                <i class="bi bi-instagram"></i> @berrysisters.pe
+            </a>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid py-5">
+                <div class="footer-brand-col">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="footer-logo-icon">🍓</span>
+                        <span class="footer-brand-name">Berry Sisters</span>
+                    </div>
+                    <p class="footer-tagline">«No es hambre... es antojo.»</p>
+                    <p class="footer-desc">Fresas con crema · Fresas con chocolate · Mini panqueques<br>Feria de Chaclacayo, Lima – Perú</p>
+                    <div class="footer-social mt-3">
+                        <a href="https://instagram.com/berrysisters.pe" target="_blank" class="social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="social-link" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-col">
+                    <h6 class="footer-col-title">Navegación</h6>
+                    <ul>
+                        <li><a th:href="@{/}">Inicio</a></li>
+                        <li><a th:href="@{/#menu}">Nuestro Menú</a></li>
+                        <li><a th:href="@{/#donde}">¿Dónde estamos?</a></li>
+                        <li><a th:href="@{/nosotros}">Nosotras</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h6 class="footer-col-title">Productos</h6>
+                    <ul>
+                        <li><a th:href="@{/#fresas-crema}">Fresas con Crema</a></li>
+                        <li><a th:href="@{/#fresas-choco}">Fresas con Chocolate</a></li>
+                        <li><a th:href="@{/#panqueques}">Mini Panqueques</a></li>
+                        <li><a th:href="@{/#combos}">Combos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h6 class="footer-col-title">Contacto</h6>
+                    <ul>
+                        <li><a href="https://instagram.com/berrysisters.pe" target="_blank"><i class="bi bi-instagram me-1"></i>@berrysisters.pe</a></li>
+                        <li><a href="#"><i class="bi bi-geo-alt me-1"></i>Feria de Chaclacayo</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Berry Sisters. Todos los derechos reservados.</p>
+                <a th:href="@{/nosotros}">Sobre nosotras</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>
